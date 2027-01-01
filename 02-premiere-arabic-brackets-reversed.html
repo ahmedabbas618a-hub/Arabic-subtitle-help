@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأقواس معكوسة في الترجمة العربية داخل Premiere Pro؟</title>
+<link rel="canonical" href="https://ahmedabbas618a-hub.github.io/arabic-subtitle-help/02-premiere-arabic-brackets-reversed.html">
+<meta property="og:title" content="الأقواس معكوسة في الترجمة العربية داخل Premiere Pro؟">
+<meta property="og:description" content="لماذا تنعكس الأقواس وعلامات الاقتباس في الأسطر العربية المختلطة في Premiere، وخطوات الإعداد الصحيحة قبل إصلاح الملف.">
+<meta property="og:type" content="article">
+<meta name="description" content="لماذا تنعكس الأقواس وعلامات الاقتباس في الأسطر العربية المختلطة في Premiere، وخطوات الإعداد الصحيحة قبل إصلاح الملف.">
+<style>
+body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.9;color:#16233a;background:#fdfcf9}
+h1{font-size:1.6rem;line-height:1.5} h2{font-size:1.2rem;margin-top:2rem;color:#0b3b4f}
+a{color:#0a7a5c;word-break:break-all} li{margin:.4rem 0}
+</style>
+</head>
+<body>
+<h1>الأقواس معكوسة في الترجمة العربية داخل Premiere Pro؟</h1>
+<p>لماذا تنعكس الأقواس وعلامات الاقتباس في الأسطر العربية المختلطة في Premiere، وخطوات الإعداد الصحيحة قبل إصلاح الملف.</p>
+<h2>لماذا يحدث هذا؟</h2>
+<p>الأقواس رموز «مرآوية» في Unicode: شكلها ينعكس بحسب اتجاه النص المحيط. فإذا كان محرك النص في Premiere على الوضع الأوروبي الافتراضي أو اتجاه الفقرة يسار-إلى-يمين، ظهر القوس الافتتاحي بشكل الإغلاق والعكس، وقفزت النقطتان والفواصل من أماكنها في الأسطر المختلطة.</p>
+<h2>الحل اليدوي المجاني أولًا</h2>
+<ol>
+<li>بدّل محرك النص أولًا: في إعدادات Premiere افتح Graphics واختر محرك South Asian and Middle Eastern، واضبط اتجاه الفقرة الافتراضي RTL. لمسار الترجمة إعداد خاص به: انقر بزر أيمن على رأس مسار الترجمة ثم Track Settings ثم Styling Options واختر المحرك نفسه؛ إعداد التفضيلات وحده لا يحدّث المسارات المستوردة.</li>
+<li>اختر خطًا عربيًا سليمًا مثل Cairo أو Noto Sans Arabic؛ الخط بلا حروف عربية يظهر مربعات مهما صحّ الاتجاه.</li>
+<li>إذا بقي القوس يقفز في أسطر مختلطة رغم الإعداد، فالمشكلة في الملف: ثبّت القوسين بعلامة RLM (U+200F) قبل القوس الافتتاحي وبعد الإغلاقي في كل سطر متأثر، أو أصلح الملف دفعة واحدة.</li>
+<li>قوالب MOGRT الجاهزة قد تكسر العربية حتى مع الإعداد الصحيح؛ اختبر قالبك بسطر مختلط قبل اعتماد المشروع.</li>
+</ol>
+<h2>مثال قبل / بعد</h2>
+<ul>
+<li>قبل: قال المخرج (بصوت هادئ) : هذا المشهد صوّرناه في الرياض.</li>
+<li>بعد: قال المخرج (بصوت هادئ): هذا المشهد صوّرناه في الرياض.</li>
+<li>ثُبّت القوسان في مكانهما وأزيلت المسافة قبل النقطتين، مع بقاء النص والتوقيت كما هما.</li>
+</ul>
+<h2>إذا كان الملف طويلًا</h2>
+<p>إصلاح كل سطر يدويًا ممكن لكنه بطيء ومعرّض للخطأ. أعددت أداة صغيرة تعمل دون إنترنت وتطبق الإصلاح نفسه على ملف SRT كاملًا مع معاينة قبل/بعد، دون رفع ملفاتك لأي خادم. جرّب النسخة التجريبية المجانية (أول 20 سطر ترجمة) على ملفك أولًا: <a href="https://ahmedabbasofficial.gumroad.com/l/qugxu">https://ahmedabbasofficial.gumroad.com/l/qugxu</a></p>
+<p>والنسخة الكاملة (ملف واحد في الأساسية، ومعالجة بالجملة وصيغ VTT وASS في الاحترافية): <a href="https://ahmedabbasofficial.gumroad.com/l/vmavpn">https://ahmedabbasofficial.gumroad.com/l/vmavpn</a></p>
+<p>إفصاح: الأداة من إعدادي، أحمد عباس. حدودها الصادقة: تصلح اتجاه النص وترقيمه داخل الملف، ولا تصلح انفصال الحروف الناتج عن محرك نص أو خط داخل برنامج المونتاج، ولا تضمن توافق كل إصدار من كل برنامج. راجع المعاينة واحتفظ بنسخة احتياطية من ملفك الأصلي.</p>
+<p>— أحمد عباس</p>
+<p><a href="index.html">كل صفحات مشاكل الترجمة العربية</a></p>
+</body>
+</html>

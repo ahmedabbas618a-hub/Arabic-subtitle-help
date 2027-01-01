@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ahmedabbas618a-hub.github.io/arabic-subtitle-help/sitemap.xml

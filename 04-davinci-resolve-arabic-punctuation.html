@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic Subtitles Punctuation Reversed in DaVinci Resolve? What Actually Fixes It</title>
+<link rel="canonical" href="https://ahmedabbas618a-hub.github.io/arabic-subtitle-help/04-davinci-resolve-arabic-punctuation.html">
+<meta property="og:title" content="Arabic Subtitles Punctuation Reversed in DaVinci Resolve? What Actually Fixes It">
+<meta property="og:description" content="Why Arabic punctuation, numbers and English words jump around in DaVinci Resolve subtitles, which parts are the file and which are Resolve itself.">
+<meta property="og:type" content="article">
+<meta name="description" content="Why Arabic punctuation, numbers and English words jump around in DaVinci Resolve subtitles, which parts are the file and which are Resolve itself.">
+<style>
+body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.9;color:#16233a;background:#fdfcf9}
+h1{font-size:1.6rem;line-height:1.5} h2{font-size:1.2rem;margin-top:2rem;color:#0b3b4f}
+a{color:#0a7a5c;word-break:break-all} li{margin:.4rem 0}
+</style>
+</head>
+<body>
+<h1>Arabic Subtitles Punctuation Reversed in DaVinci Resolve? What Actually Fixes It</h1>
+<p>Why Arabic punctuation, numbers and English words jump around in DaVinci Resolve subtitles, which parts are the file and which are Resolve itself.</p>
+<h2>Why this happens</h2>
+<p>Resolve uses two text engines. The subtitle track and basic Text title (Qt-based) have partial bidirectional support: simple Arabic lines can look fine, but punctuation at the edge of a line, numbers and English names inside Arabic often reorder. Text+ and Fusion titles lack full BiDi reordering and Arabic letter shaping, so Arabic there can appear disconnected and left-to-right no matter how correct the file is.</p>
+<h2>The free manual fix first</h2>
+<ol>
+<li>Test one mixed line (Arabic + a year + an English name) in a subtitle clip, a basic Text title and a Text+ title in your version, and use whichever renders joined letters in the right order; in several versions the basic Text title passes where Text+ does not.</li>
+<li>Use an Arabic font such as Noto Naskh Arabic or Amiri, and if Arabic captions vanish, set the outline/stroke width to zero and use a shadow or background box instead — a reported Resolve fault.</li>
+<li>For the file itself: SRT carries no direction information, so add invisible Unicode direction marks (RLM U+200F at line edges, LRM around numbers, isolates around English names) so the line keeps its order wherever it is opened. That is the manual fix; tools only automate it.</li>
+<li>Do not pre-reverse Arabic text to compensate for Text+; a reversed file breaks on YouTube and in every correct player, and cannot be searched.</li>
+</ol>
+<h2>Before / after example</h2>
+<ul>
+<li>Before: هل جربت برنامج Premiere Pro من قبل?</li>
+<li>After: هل جربت برنامج Premiere Pro من قبل؟</li>
+<li>The English name is isolated in place and the question mark becomes the Arabic ؟ at the true end of the line.</li>
+</ul>
+<h2>If your file is long</h2>
+<p>Fixing every line by hand works but is slow. I built a small offline tool that applies the same fix to a whole SRT file with a before/after preview, without uploading your files anywhere. Try the free demo (first 20 subtitle lines) on your own file first: <a href="https://ahmedabbasofficial.gumroad.com/l/qugxu">https://ahmedabbasofficial.gumroad.com/l/qugxu</a></p>
+<p>Full version (single file in Basic; batch processing and VTT/ASS output in Pro): <a href="https://ahmedabbasofficial.gumroad.com/l/vmavpn">https://ahmedabbasofficial.gumroad.com/l/vmavpn</a></p>
+<p>Disclosure: the tool is mine, Ahmed Abbas. Its honest limits: it fixes text direction and punctuation inside the file; it does not fix disconnected letters caused by an editor&#x27;s text engine or font, and it does not guarantee compatibility with every version of every program. Check the preview and keep a backup of your original file.</p>
+<p>— Ahmed Abbas</p>
+<p><a href="index.html">All Arabic subtitle problem guides</a></p>
+</body>
+</html>

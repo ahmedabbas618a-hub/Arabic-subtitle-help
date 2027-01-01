@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kdenlive Arabic Subtitle Direction and Punctuation Problems</title>
+<link rel="canonical" href="https://ahmedabbas618a-hub.github.io/arabic-subtitle-help/06-kdenlive-arabic-subtitle-direction.html">
+<meta property="og:title" content="Kdenlive Arabic Subtitle Direction and Punctuation Problems">
+<meta property="og:description" content="Known Kdenlive Arabic subtitle issues, the font workaround, title clips as an alternative, and fixing direction in the SRT file itself.">
+<meta property="og:type" content="article">
+<meta name="description" content="Known Kdenlive Arabic subtitle issues, the font workaround, title clips as an alternative, and fixing direction in the SRT file itself.">
+<style>
+body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.9;color:#16233a;background:#fdfcf9}
+h1{font-size:1.6rem;line-height:1.5} h2{font-size:1.2rem;margin-top:2rem;color:#0b3b4f}
+a{color:#0a7a5c;word-break:break-all} li{margin:.4rem 0}
+</style>
+</head>
+<body>
+<h1>Kdenlive Arabic Subtitle Direction and Punctuation Problems</h1>
+<p>Known Kdenlive Arabic subtitle issues, the font workaround, title clips as an alternative, and fixing direction in the SRT file itself.</p>
+<h2>Why this happens</h2>
+<p>Kdenlive&#x27;s subtitle track has open Arabic reports: disconnected letters in subtitles (reopened, updated April 2026) while title clips draw Arabic correctly in the same program, and a confirmed report of punctuation displayed inverted in right-to-left subtitles (January 2026). Separately, some fonts render a box inside words beginning with «الأ» through the FFmpeg subtitle filter, while Noto Sans Arabic renders them correctly.</p>
+<h2>The free manual fix first</h2>
+<ol>
+<li>Switch the subtitle font to Noto Sans Arabic or Noto Naskh Arabic first; several common fonts trigger the box glitch in the subtitle renderer.</li>
+<li>If letters still disconnect in the subtitle track, use title clips for Arabic lines until the track is fixed; they shape Arabic correctly in current versions.</li>
+<li>For punctuation jumping in imported Arabic/Persian SRT, the file side can be fixed: add invisible RLM marks (U+200F) at Arabic line edges and around brackets, and Arabic punctuation ؟ ، ؛ instead of Latin marks.</li>
+<li>Keep the file in logical (typing) order. Reversing text by hand makes it unreadable in correct players and unsearchable.</li>
+</ol>
+<h2>Before / after example</h2>
+<ul>
+<li>Before: السعر 199 ريالا بدلا من 299 ريالا؟</li>
+<li>After: السعر 199 ريالا بدلا من 299 ريالا؟</li>
+<li>Same visible text; invisible marks pin both prices and the question mark to their places in the line.</li>
+</ul>
+<h2>If your file is long</h2>
+<p>Fixing every line by hand works but is slow. I built a small offline tool that applies the same fix to a whole SRT file with a before/after preview, without uploading your files anywhere. Try the free demo (first 20 subtitle lines) on your own file first: <a href="https://ahmedabbasofficial.gumroad.com/l/qugxu">https://ahmedabbasofficial.gumroad.com/l/qugxu</a></p>
+<p>Full version (single file in Basic; batch processing and VTT/ASS output in Pro): <a href="https://ahmedabbasofficial.gumroad.com/l/vmavpn">https://ahmedabbasofficial.gumroad.com/l/vmavpn</a></p>
+<p>Disclosure: the tool is mine, Ahmed Abbas. Its honest limits: it fixes text direction and punctuation inside the file; it does not fix disconnected letters caused by an editor&#x27;s text engine or font, and it does not guarantee compatibility with every version of every program. Check the preview and keep a backup of your original file.</p>
+<p>— Ahmed Abbas</p>
+<p><a href="index.html">All Arabic subtitle problem guides</a></p>
+</body>
+</html>
