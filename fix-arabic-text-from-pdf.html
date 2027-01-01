@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النص العربي منسوخ من PDF معكوس أو متقطع؟ أصلحه مجانًا</title>
+<meta name="description" content="الصق النص العربي المكسور المنسوخ من PDF فيتصلح فورًا في متصفحك: حروف متقطعة ولام-ألف وترتيب معكوس وترقيم منقلب. مجانًا ودون رفع أي ملف.">
+<style>
+:root{--navy:#0b1f3a;--navy2:#122c52;--emerald:#0e9f6e;--gold:#c9a227;--ink:#16202e;--mut:#5b6b7d;--line:#d9e2ec;--bg:#f4f7fa}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:28px 20px;text-align:center;border-bottom:4px solid var(--gold)}
+header h1{margin:0 0 6px;font-size:28px}header p{margin:0;color:#cfe0f2}
+.badge{display:inline-block;background:var(--emerald);color:#fff;border-radius:999px;padding:2px 14px;font-size:13px;margin-top:10px}
+.badge.gold{background:var(--gold);color:#1a1400}
+main{max-width:980px;margin:24px auto;padding:0 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+#drop{border:2px dashed var(--emerald);border-radius:14px;padding:34px 16px;text-align:center;background:#f0fbf6;cursor:pointer}
+#drop.over{background:#dcf5e9}#drop b{font-size:18px}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;font-size:15px;line-height:1.8}
+button{background:var(--emerald);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;cursor:pointer;margin:4px}
+button:disabled{background:#9db8ab;cursor:not-allowed}button.ghost{background:var(--navy)}button.gold{background:var(--gold);color:#1a1400}
+.mut{color:var(--mut);font-size:14px}.warn{background:#fff7e0;border:1px solid var(--gold);border-radius:10px;padding:12px}
+.err{background:#fdecec;border:1px solid #d66;border-radius:10px;padding:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}
+th{background:#eef3f8}.before{color:#9c2b2b}.after{color:#0b6e4a}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#eef3f8;border-radius:10px;padding:10px 18px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--navy)}
+footer{text-align:center;color:var(--mut);padding:18px;font-size:14px}
+a{color:var(--navy2)}
+</style>
+</head>
+<body>
+<header>
+<h1>إصلاح النص العربي من PDF</h1>
+<p>النص العربي المنسوخ من PDF يخرج معكوسًا أو متقطع الحروف؟ أصلحه هنا — دون إنترنت، وملفاتك لا تغادر جهازك أبدًا.</p>
+<span class="badge ">إصلاح مجاني فوري — الصق النص فقط</span>
+</header>
+<main>
+<section class="card"><p>نسخت نصًا عربيًا من ملف PDF فخرج <b>معكوس الترتيب</b> أو <b>متقطع الحروف</b> أو بعلامات ترقيم في غير موضعها؟ هذه مشكلة ترتيب بصري وأشكال عرض في ملفات PDF العربية، لا مشكلة في جهازك. الصق النص أسفله فيُصلَح فورًا داخل متصفحك — لا يُرفع شيء لأي خادم. أداة من إعداد أحمد عباس.</p></section>
+<section class="card" id="pdfCard">
+<div id="drop"><b>اسحب ملف PDF هنا وأفلته</b><br><span class="mut"> — الاستخراج والإصلاح يتمّان داخل متصفحك، لا يُرفع شيء لأي خادم</span></div>
+<input type="file" id="file" accept="application/pdf"  hidden>
+<p class="mut">يعمل مع ملفات PDF النصية. الملفات الممسوحة ضوئيًا (صور) تحتاج OCR وهي خارج نطاق هذه الأداة، وسيظهر تنبيه إن كان الملف بلا نص قابل للاستخراج. لا ضمان لحفظ التخطيط أو الجداول كما هي؛ الناتج نص نظيف قابل للتحرير والبحث.</p>
+</section>
+<section class="card">
+<h3>أو الصق نصًا عربيًا مكسورًا</h3>
+<textarea id="paste" placeholder="الصق هنا النص المنسوخ من PDF كما خرج معكوسًا أو متقطعًا..."></textarea>
+<button id="fixPaste">إصلاح النص الملصق</button>
+</section>
+<section class="card" id="resultCard" hidden>
+<h3>النتيجة</h3>
+<div class="stats" id="stats"></div>
+<p id="fileInfo" class="mut"></p>
+<textarea id="output" readonly></textarea>
+<div>
+<button id="copyBtn">نسخ النص النظيف</button>
+<button id="txtBtn" class="ghost">تنزيل TXT</button>
+
+</div>
+<div id="suspiciousBox"></div>
+</section>
+<section class="card">
+<h3>ماذا تُصلح الأداة؟</h3>
+<ul>
+<li>حروف أشكال العرض المتقطعة (نص يبدو مقروءًا لكنه لا يُبحث ولا يُحرَّر) ← حروف عربية قياسية.</li>
+<li>لام-ألف المنقلبة: «اإللكتروني» و«باألكسجين» و«االستغالل» ← «الإلكتروني» و«بالأكسجين» و«الاستغلال».</li>
+<li>الأسطر المعكوسة بالكامل بترتيب بصري، بما فيها الأرقام داخلها (3202 ← 2023).</li>
+<li>علامات الترقيم والأقواس المنقلبة وموضع علامة النسبة المئوية.</li>
+</ul>
+<p class="mut">حدود صريحة: الحروف المفقودة أصلًا من الملف (تظهر �) لا يمكن اختراعها، والأرقام المنعزلة داخل سطر سليم الترتيب قد تحتاج مراجعة، والتخطيط والجداول المعقدة لا تُحفظ كما هي. راجع الأسطر منخفضة الثقة قبل الاعتماد على الناتج في مستند رسمي.</p>
+</section>
+<section class="card"><h3>النسخة الكاملة</h3>
+<p>Basic: ملف PDF كامل بلا حد صفحات + تنزيل TXT وWord. Pro: ملفات متعددة دفعة واحدة + CSV بالأسطر والصفحات + تقرير كلمات مشبوهة للمراجعة. كلاهما أوفلاين بالكامل.</p>
+<p><a href="https://ahmedabbasofficial.gumroad.com">احصل عليها من متجر أحمد عباس على Gumroad</a></p></section>
+</main>
+<footer>أداة من إعداد أحمد عباس — AHMED ABBAS | THE MISSING PIECE. THE MAESTRO MIND.<br>
+<a href="https://ahmedabbasofficial.gumroad.com">متجر أحمد عباس على Gumroad</a> · تعمل بالكامل دون اتصال بالإنترنت بعد فتحها</footer>
+
+<script>
+"use strict";
+const CONFIG = {pro:false,pdf:false};
+// Arabic PDF text fixer engine — Ahmed Abbas. Shared by Basic/Pro/Demo/Web.
+// Fixes: presentation forms, lam-alef visual splits, reversed function words,
+// fully visual-order lines, punctuation/bracket flipping, percent placement.
+"use strict";
+const COMMON = new Set(("في من إلى على أن إن ما لا لم لن هو هي كان كانت يكون تكون هذا هذه ذلك التي الذي مع عن بعد قبل عند لدى بين غير كل أي أيضا كما قد لقد يتم تم فيه فيها منه منها عليه عليها به بها له لها إلا أو ثم بل حتى إذا لو كي لأن لكن حيث إذ نحو ضد دون خلال أمام وراء تحت فوق حول أول آخر نفس ذات ضمن عبر وفق حسب برنامج منظمة الأمم المتحدة العربية العام العمل التنمية الصحة التعليم الأطفال تقرير دليل وزارة المملكة السعودية نظام المادة الفقرة القرار مجلس الخدمة الحقوق الإنسان الدول الأعضاء المشروع البرامج النشاط الأنشطة المستوى المستويات النتائج الأهداف البيانات المعلومات الدراسة البحوث التدريب الدعم المساعدة الخدمات المجتمع المحلي الوطني الإقليمي الدولي العالمي الرئيسي الأساسي الجديد العامة الخاص الأعمال الشركات السوق الأسعار المنتجات العملاء الموظفين الإدارة المدير القسم الفرع المكتب الرئيس التنفيذي العام المديرون الاجتماع اللجنة الأعضاء الأمانة الجمعية المؤتمر الدورة الجلسة البند جدول الأعمال الوثيقة الوثائق التوصيات القرارات الاتفاقية البروتوكول القانون النظام اللائحة الأحكام الشروط الإجراءات الطلب الطلبات التقديم التسجيل الترخيص الشهادة الشهادات الخبرة المؤهلات المهارات القدرات الموارد البشرية المالية الميزانية التكاليف الإيرادات المصروفات الأرباح الخسائر الاستثمار التمويل القروض البنوك الحسابات الدفع السداد الفواتير العقود الاتفاقيات الشراكة التعاون التنسيق المتابعة التقييم القياس المؤشرات الأداء الجودة السلامة الأمن البيئة الطاقة المياه الغذاء الزراعة الصناعة التجارة النقل الاتصالات التقنية المعلومات الرقمية الإلكترونية الموقع الصفحة الرابط البريد الهاتف العنوان المدينة المنطقة المحافظة الحي الشارع المبنى الدور الغرفة الوقت التاريخ اليوم الشهر السنة الأسبوع الساعة الدقيقة الفترة المدة البداية النهاية الافتتاح الإغلاق الحضور الغياب الإجازة العطلة الدوام العمل الرسمي الحكومي القطاع الخاص العام المشترك المؤسسة الهيئة الوزارة الإدارة العامة الفرعية المركزية المحلية الإقليمية الدولية العالمية العربية السعودية الخليجية الإسلامية عام سنة شهر يوم صدر يصدر قال يقول ذكر يذكر أشار يشير أكد يؤكد أوضح يوضح بين يبين").split(/\s+/));
+const REV = {};
+for (const w of COMMON) { const r = [...w].reverse().join(""); if (r !== w && !(r in REV)) REV[r] = w; }
+const FUNC_REV = {"يف":"في","ىلإ":"إلى","ىلع":"على","نم":"من","نع":"عن","ام":"ما","نأ":"أن","نإ":"إن","لوح":"حول","دعب":"بعد","لبق":"قبل","دنع":"عند","نيب":"بين","اذه":"هذا","هذه":"هذه","يتلا":"التي","يذلا":"الذي","ناك":"كان","تناك":"كانت","وه":"هو","يه":"هي","لاك":"كل","يأ":"أي","اضيا":"أيضا","امك":"كما","دق":"قد","متي":"يتم","مت":"تم","اذإ":"إذا","نل":"لن","مل":"لم","ال":"لا","وأ":"أو","مث":"ثم","لب":"بل","ىتح":"حتى","نأل":"لأن","نكل":"لكن","ثيح":"حيث","لالخ":"خلال","مامأ":"أمام","ءارو":"وراء","تحت":"تحت","قوف":"فوق","لوأ":"أول","رخآ":"آخر","سفن":"نفس","تاذ":"ذات","نمض":"ضمن","ربع":"عبر","قفو":"وفق","بسح":"حسب","يدل":"لدى","لإ":"إلا","يكل":"لكي","وحن":"نحو","دض":"ضد","نود":"دون"};
+
+function stripControls(s){
+  return s.replace(/[\u202A-\u202E\u2066-\u2069\u200E\u200F\uFEFF\u00AD]/g,"")
+          .replace(/\u0640/g,""); // tatweel
+}
+function lamAlef(s){
+  // Visual-order lam-alef splits, mostly at word start (اإل = الإ, األ = الأ, اال = الا...)
+  s = s.replace(/(^|[\s(\[«"'])اإل/g,"$1الإ")
+       .replace(/(^|[\s(\[«"'])األ/g,"$1الأ")
+       .replace(/(^|[\s(\[«"'])اآل/g,"$1الآ")
+       .replace(/(^|[\s(\[«"'])االل/g,"$1الال")
+       .replace(/(^|[\s(\[«"'])اال/g,"$1الا")
+       .replace(/(^|[\s(\[«"'])اإ/g,"$1الإ")
+       .replace(/األ/g,"الأ").replace(/اإل/g,"الإ").replace(/اآل/g,"الآ")
+       .replace(/(^|[\s(«"'])املو/g,"$1المو")
+       .replace(/إىل/g,"إلى")
+       .replace(/(^|\s)الى(?=\s|$)/g,"$1إلى")
+       .replace(/االست/g,"الاست")   // االستغالل -> الاستغلال (medial after و/ف handled below)
+       .replace(/واال/g,"والا").replace(/فاال/g,"فالا");
+  return s;
+}
+function tokenStats(s){
+  const toks = s.match(/[\u0600-\u06FF]+/g) || [];
+  let hits=0, rev=0;
+  for (const t of toks){ if (COMMON.has(t)) hits++; else if (REV[t]) rev++; }
+  return {toks, hits, rev};
+}
+function reverseVisualLine(s){
+  // Whole line stored in visual order: reverse token order and each token's chars.
+  // Digit groups reverse too (3202 -> 2023), Latin words likewise.
+  const parts = s.split(/(\s+)/).filter(p=>p.length);
+  const revParts = parts.reverse().map(p=>{
+    if (/^\s+$/.test(p)) return p;
+    return [...p].reverse().join("");
+  });
+  let out = revParts.join("");
+  // brackets mirror back after reversal
+  out = out.replace(/\(/g,"\u0001").replace(/\)/g,"(").replace(/\u0001/g,")")
+           .replace(/\[/g,"\u0002").replace(/\]/g,"[").replace(/\u0002/g,"]");
+  return out;
+}
+function punctuation(s){
+  // Arabic punctuation that landed at line start belongs at end of clause visually;
+  // in logical text: remove space before ،؛؟:. and fix flipped brackets around Arabic.
+  s = s.replace(/(^|\s)[٪%]\s?(\d+(?:[.,]\d+)?)/g,"$1$2٪")
+       .replace(/\s+([،؛؟:.!])/g,"$1")
+       .replace(/([،؛])\s*/g,"$1 ")
+       .replace(/\s{2,}/g," ");
+  // flipped parentheses pair around Arabic segment: )نص( -> (نص)
+  s = s.replace(/\)([\u0600-\u06FF][^()]{0,80}?)\(/g,"($1)");
+  return s.trim();
+}
+function fixLine(line){
+  let s = stripControls(String(line).normalize("NFKC"));
+  if (!s.trim()) return s;
+  const st = tokenStats(s);
+  // Fully visual-order line: reversed common words dominate.
+  if ((st.rev >= 2 && st.rev > st.hits) || (st.rev >= 1 && st.hits === 0 && st.toks.length >= 3)){
+    s = reverseVisualLine(s);
+  }
+  s = lamAlef(s);
+  s = s.split(/(\s+)/).map(t=> t.length>=5 ? t.replace(/الل(?=[،؛؟:.!)]*$)/,"لال") : t).join("");
+  // reversed function words as whole tokens (only when line shows other damage signs
+  // or token is unambiguous) — apply always: these tokens are not valid Arabic words.
+  s = s.split(/(\s+)/).map(t=> FUNC_REV[t] || t).join("");
+  s = punctuation(s);
+  return s;
+}
+function lineConfidence(raw, fixed){
+  // 0..1 heuristic for suspicious-line report
+  let score = 1;
+  if (raw.includes("\uFFFD")) score -= 0.5;
+  if (/[\uFB50-\uFDFF\uFE70-\uFEFF]/.test(raw)) score -= 0.15;
+  const st = tokenStats(fixed);
+  if (st.toks.length >= 3 && st.hits === 0) score -= 0.3;
+  if (st.rev > st.hits) score -= 0.3;
+  if (/(اإل|االل|األ|إىل)/.test(fixed)) score -= 0.3;
+  const ar = (fixed.match(/[\u0600-\u06FF]/g)||[]).length;
+  if (ar > 0 && ar < 4) score -= 0.2;
+  return Math.max(0, Math.min(1, score));
+}
+function fixText(text){
+  const lines = String(text).replace(/\r\n?/g,"\n").split("\n");
+  const out = [], suspicious = [];
+  lines.forEach((raw,i)=>{
+    const fixed = fixLine(raw);
+    out.push(fixed);
+    const ar = (raw.match(/[\u0600-\u06FF\uFB50-\uFEFF]/g)||[]).length;
+    if (ar >= 8){
+      const c = lineConfidence(raw, fixed);
+      if (c < 0.75) suspicious.push({line:i+1, confidence:Math.round(c*100), raw:raw.trim(), fixed});
+    }
+  });
+  return {text: out.join("\n").replace(/\n{3,}/g,"\n\n"), suspicious,
+          stats:{lines:lines.length, suspicious:suspicious.length}};
+}
+
+
+let current = {name:"نص-مصلح", text:"", suspicious:[], pages:0, rows:[]};
+const $ = id => document.getElementById(id);
+function download(name, blob){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+function showResult(name, fixed, pages, rows){
+  current = {name, text:fixed.text, suspicious:fixed.suspicious, pages:pages||0, rows:rows||[]};
+  $("resultCard").hidden = false;
+  const lines = fixed.text.split("\n").filter(l=>l.trim()).length;
+  $("stats").innerHTML =
+    `<div class="stat"><b>${lines}</b>سطرًا نظيفًا</div>`+
+    (pages?`<div class="stat"><b>${pages}</b>صفحة</div>`:"")+
+    `<div class="stat"><b>${fixed.suspicious.length}</b>سطرًا يحتاج مراجعة</div>`;
+  $("fileInfo").textContent = name;
+  $("output").value = fixed.text;
+  const box = $("suspiciousBox");
+  if (CONFIG.pro && fixed.suspicious.length){
+    box.innerHTML = "<h4>أسطر منخفضة الثقة — راجعها قبل الاعتماد</h4><table><tr><th>سطر</th><th>ثقة</th><th>قبل</th><th>بعد</th></tr>"+
+      fixed.suspicious.slice(0,50).map(s=>`<tr><td>${s.line}</td><td>${s.confidence}٪</td><td class="before">${escapeHtml(s.raw)}</td><td class="after">${escapeHtml(s.fixed)}</td></tr>`).join("")+"</table>"+
+      (fixed.suspicious.length>50?`<p class="mut">و${fixed.suspicious.length-50} سطرًا آخر في تقرير المشبوهات القابل للتنزيل.</p>`:"");
+  } else box.innerHTML = fixed.suspicious.length?`<p class="warn">تنبيه: ${fixed.suspicious.length} سطرًا منخفض الثقة (حروف مفقودة أو ترتيب غير مؤكد) — راجع الناتج قبل الاعتماد عليه.</p>`:"";
+  $("resultCard").scrollIntoView({behavior:"smooth"});
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("fixPaste").onclick = ()=>{
+  let t = $("paste").value;
+  if(!t.trim()){ alert("الصق نصًا أولًا"); return; }
+  if(CONFIG.demo){ const ls=t.split("\n"); if(ls.length>CONFIG.demoLines){ t=ls.slice(0,CONFIG.demoLines).join("\n"); alert("النسخة التجريبية تعالج أول "+CONFIG.demoLines+" سطرًا فقط."); } }
+  showResult("نص ملصق", fixText(t), 0, []);
+};
+$("copyBtn").onclick = async ()=>{ await navigator.clipboard.writeText(current.text); $("copyBtn").textContent="تم النسخ ✓"; setTimeout(()=>$("copyBtn").textContent="نسخ النص النظيف",2000); };
+$("txtBtn").onclick = ()=>download(current.name.replace(/\.pdf$/i,"")+"-مصلح.txt", new Blob(["\ufeff"+current.text],{type:"text/plain;charset=utf-8"}));
+// --- minimal DOCX (stored zip) ---
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(bytes){let c=0xFFFFFFFF;for(const b of bytes)c=CRC_TABLE[(c^b)&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipStore(files){
+  const enc=new TextEncoder(); let offset=0; const chunks=[], central=[];
+  for(const [name,content] of files){
+    const data=enc.encode(content), nameB=enc.encode(name), crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true); head.setUint16(4,20,true); head.setUint16(6,0x0800,true);
+    head.setUint32(14,crc,true); head.setUint32(18,data.length,true); head.setUint32(22,data.length,true);
+    head.setUint16(26,nameB.length,true);
+    chunks.push(new Uint8Array(head.buffer),nameB,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true); cen.setUint16(4,20,true); cen.setUint16(6,20,true); cen.setUint16(8,0x0800,true);
+    cen.setUint32(16,crc,true); cen.setUint32(20,data.length,true); cen.setUint32(24,data.length,true);
+    cen.setUint16(28,nameB.length,true); cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),nameB);
+    offset += 30+nameB.length+data.length;
+  }
+  const cenSize=central.reduce((a,c)=>a+c.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true);
+  end.setUint32(12,cenSize,true); end.setUint32(16,offset,true);
+  return new Blob([...chunks,...central,new Uint8Array(end.buffer)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function makeDocx(text){
+  const paras=text.split("\n").map(l=>`<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">${escapeHtml(l)}</w:t></w:r></w:p>`).join("");
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paras}</w:body></w:document>`;
+  const types=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  return zipStore([["[Content_Types].xml",types],["_rels/.rels",rels],["word/document.xml",doc]]);
+}
+const docxBtn=$("docxBtn"); if(docxBtn) docxBtn.onclick=()=>download(current.name.replace(/\.pdf$/i,"")+"-مصلح.docx", makeDocx(current.text));
+const csvBtn=$("csvBtn"); if(csvBtn) csvBtn.onclick=()=>{
+  const rows=current.rows.length?current.rows:current.text.split("\n").map((t,i)=>({file:current.name,page:"",line:i+1,text:t}));
+  const csv="\ufeffالملف,الصفحة,السطر,النص\n"+rows.map(r=>[r.file,r.page,r.line,'"'+String(r.text).replace(/"/g,'""')+'"'].join(",")).join("\n");
+  download(current.name.replace(/\.pdf$/i,"")+"-أسطر.csv", new Blob([csv],{type:"text/csv;charset=utf-8"}));
+};
+const repBtn=$("reportBtn"); if(repBtn) repBtn.onclick=()=>{
+  const txt="تقرير الأسطر منخفضة الثقة — "+current.name+"\nراجع هذه الأسطر في الملف الأصلي قبل الاعتماد على الناتج.\n\n"+
+    current.suspicious.map(s=>`سطر ${s.line} (ثقة ${s.confidence}٪)\nقبل: ${s.raw}\nبعد: ${s.fixed}\n`).join("\n");
+  download(current.name.replace(/\.pdf$/i,"")+"-تقرير-مشبوهات.txt", new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"}));
+};
+// --- PDF extraction (embedded pdf.js, offline) ---
+async function extractPdf(file){
+  const data=new Uint8Array(await file.arrayBuffer());
+  const doc=await window.__pdfjs.getDocument({data}).promise;
+  const maxPages = CONFIG.demo? Math.min(doc.numPages, CONFIG.demoPages) : doc.numPages;
+  const pageTexts=[], rows=[];
+  for(let p=1;p<=maxPages;p++){
+    const page=await doc.getPage(p);
+    const tc=await page.getTextContent();
+    let lines=[],cur="";
+    for(const it of tc.items){ cur+=it.str; if(it.hasEOL){lines.push(cur);cur="";} else if(it.str&&!it.str.endsWith(" "))cur+=" "; }
+    if(cur.trim())lines.push(cur);
+    pageTexts.push(lines.join("\n"));
+    lines.forEach((l,i)=>rows.push({file:file.name,page:p,line:i+1,text:fixLine(l)}));
+  }
+  return {text:pageTexts.join("\n\n"), pages:maxPages, totalPages:doc.numPages, rows};
+}
+async function handleFiles(files){
+  const list=[...files].filter(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf");
+  if(!list.length){alert("اختر ملف PDF نصيًا");return;}
+  const use = CONFIG.pro? list : list.slice(0,1);
+  $("drop").innerHTML="<b>جارٍ الاستخراج والإصلاح...</b>";
+  try{
+    let allText=[], allRows=[], totalPages=0, names=[];
+    for(const f of use){
+      const r=await extractPdf(f);
+      names.push(f.name); totalPages+=r.pages; allRows.push(...r.rows);
+      allText.push((use.length>1?("===== "+f.name+" =====\n"):"")+r.text);
+      if(CONFIG.demo && r.totalPages>r.pages) alert("النسخة التجريبية تعالج أول "+r.pages+" صفحات من "+r.totalPages+". النسخة الكاملة تعالج الملف كاملًا.");
+    }
+    const raw=allText.join("\n\n");
+    const ar=(raw.match(/[\u0600-\u06FF\uFB50-\uFEFF]/g)||[]).length;
+    if(ar<50){ alert("لم يُستخرج نص عربي يذكر من هذا الملف. غالبًا ملف ممسوح ضوئيًا (صور) ويحتاج OCR، وهو خارج نطاق هذه الأداة."); }
+    showResult(names.join(" + "), fixText(raw), totalPages, allRows);
+  }catch(e){ alert("تعذر قراءة الملف: "+(e&&e.message?e.message:e)+"\nقد يكون محميًا بكلمة مرور أو تالفًا."); }
+  $("drop").innerHTML="<b>اسحب ملف PDF هنا وأفلته</b><br><span class='mut'></span>";
+}
+if(CONFIG.pdf){
+  const drop=$("drop"), input=$("file");
+  drop.onclick=()=>input.click();
+  input.onchange=()=>handleFiles(input.files);
+  ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+  drop.addEventListener("drop",e=>handleFiles(e.dataTransfer.files));
+} else { $("pdfCard").hidden=true; }
+</script>
+</body>
+</html>
